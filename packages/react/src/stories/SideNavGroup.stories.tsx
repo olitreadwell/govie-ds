@@ -5,30 +5,37 @@ import SideNavGroup from '@/SideNav/SideNavGroup';
 import SideNavItem from '@/SideNav/SideNavItem';
 import * as stories from '@/atoms/storybook/SideNavGroup.meta';
 import { importNext } from './helpers';
-import omit from 'lodash/omit';
+import argTypes from '@/atoms/storybook/argTypes';
 
 const meta = {
-  ...stories.sideNavGroupMeta,
+  ...stories.meta,
   title: 'Navigation/SideNav/SideNavGroup',
   component: SideNavGroup,
   argTypes: {
-    ...omit(stories.sideNavGroupMeta.argTypes, 'styles'),
-    style: stories.sideNavGroupMeta.argTypes.styles,
-    actions: {
-      ...stories.sideNavGroupMeta.argTypes.actions,
-      table: { type: { summary: 'React.ReactNode' } },
+    ...stories.meta.argTypes,
+    className: argTypes.class,
+    style: {
+      ...argTypes.style,
+      table: { type: { summary: 'React.CSSProperties' } },
     },
     label: {
-      ...stories.sideNavGroupMeta.argTypes.label,
+      control: 'text',
+      description: 'Content of the expandable group header button.',
+      table: { type: { summary: 'React.ReactNode' } },
+    },
+    actions: {
+      control: { disable: true },
+      description:
+        'Content shown to the right of the group header, for quick actions in its context (for example an `IconButton`).',
       table: { type: { summary: 'React.ReactNode' } },
     },
   },
   parameters: {
-    ...stories.sideNavGroupMeta.parameters,
+    ...stories.meta.parameters,
     docs: {
-      ...stories.sideNavGroupMeta.parameters.docs,
+      ...stories.meta.parameters.docs,
       description: {
-        component: `${stories.sideNavGroupMeta.parameters.docs.description.component}${importNext('SideNavGroup')}`,
+        component: `${stories.meta.parameters.docs.description.component}${importNext('SideNavGroup')}`,
       },
     },
   },

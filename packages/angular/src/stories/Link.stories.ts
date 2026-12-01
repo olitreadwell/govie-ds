@@ -9,27 +9,18 @@ import { GiStack, GiStackDirective } from '@/Stack';
 import { GiH1 } from '@/heading/H1';
 import { GiH2 } from '@/heading/H2';
 import HomeIcon from '@/atoms/icons/Home';
-import {
-  linkMeta,
-  InlineLink as linkInline,
-  PlainFocusState as linkPlainFocus,
-  PlainLink as linkPlain,
-} from '@/atoms/storybook/Link.meta';
+import * as stories from '@/atoms/storybook/Link.meta';
+import argTypes from '@/atoms/storybook/argTypes';
 
 const meta: Meta<GiLink> = {
-  ...linkMeta,
+  ...stories.linkMeta,
   title: 'Navigation/Link',
   component: GiLink,
   argTypes: {
-    ...linkMeta.argTypes,
-    class: {
-      control: false,
-      description: 'Additional CSS classes applied to the link element.',
-      table: { type: { summary: 'string' } },
-    },
+    ...stories.linkMeta.argTypes,
+    class: argTypes.class,
     style: {
-      control: false,
-      description: 'Inline styles applied to the link element.',
+      ...argTypes.style,
       table: { type: { summary: 'string | Record<string, string | number | null | undefined>' } },
     },
   },
@@ -42,7 +33,7 @@ export default meta;
 type Story = StoryObj<GiLink>;
 
 export const InlineLink: Story = {
-  ...linkInline,
+  ...stories.InlineLink,
   render: (props) => ({
     props,
     moduleMetadata: { imports: [GiLink] },
@@ -133,7 +124,7 @@ export const InTypography: Story = {
 };
 
 export const PlainLink: Story = {
-  ...linkPlain,
+  ...stories.PlainLink,
   render: (_props) => ({
     moduleMetadata: { imports: [GiLink, GiBox, GiStack, HomeIcon] },
     template: `
@@ -153,7 +144,7 @@ export const PlainLink: Story = {
 };
 
 export const PlainFocusState: Story = {
-  ...linkPlainFocus,
+  ...stories.PlainFocusState,
   tags: ['skip-playwright'],
   render: (_props) => ({
     moduleMetadata: { imports: [GiLink, GiBox, GiStack, HomeIcon] },
