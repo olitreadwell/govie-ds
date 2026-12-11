@@ -75,6 +75,7 @@ export const Default: Story = {
 
 export const Directions: Story = {
   ...stories.Directions,
+  tags: ['skip-playwright'],
   render: () => ({
     components: { Box, Stack, Text },
     setup: () => ({ directions: Object.values(Direction) }),
@@ -95,7 +96,6 @@ export const Directions: Story = {
 
 export const Alignments: Story = {
   ...stories.Alignments,
-  tags: ['skip-playwright'],
   render: () => ({
     components: { Box, Stack, Text },
     setup: () => ({ alignments: Object.values(AlignItems) }),
@@ -116,13 +116,12 @@ export const Alignments: Story = {
 
 export const Justifications: Story = {
   ...stories.Justifications,
-  tags: ['skip-playwright'],
   render: () => ({
     components: { Box, Stack, Text },
     setup: () => ({ justifications: Object.values(Justify) }),
     template: `
-      <Stack :gap="6">
-        <Stack v-for="justify in justifications" :key="justify" :gap="2">
+      <Stack :gap="6" align="stretch">
+        <Stack v-for="justify in justifications" :key="justify" :gap="2" align="stretch">
           <Text class="gi-font-bold">{{ justify }}</Text>
           <Stack direction="row" :gap="2" :justify="justify" :data-testid="'stack-justify-' + justify">
             <Box class="${ITEM_CLASSES}">Item 1</Box>

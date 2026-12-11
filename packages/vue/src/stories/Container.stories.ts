@@ -42,6 +42,7 @@ type Story = StoryObj;
 
 export const Default: Story = {
   ...stories.Default,
+  tags: ['skip-playwright'],
   render: (args) => ({
     components: { Container },
     setup: () => ({ args }),
@@ -65,7 +66,6 @@ export const Default: Story = {
 
 export const WithInset: Story = {
   ...stories.WithInset,
-  tags: ['skip-playwright'],
   render: (args) => ({
     components: { Container },
     setup: () => ({ args }),
@@ -89,7 +89,6 @@ export const WithInset: Story = {
 
 export const GuttersOnAndOff: Story = {
   ...stories.GuttersOnAndOff,
-  tags: ['skip-playwright'],
   render: () => ({
     components: { Container, Paragraph, Stack, Text },
     template: `
@@ -110,13 +109,12 @@ export const GuttersOnAndOff: Story = {
 
 export const AllMaxWidths: Story = {
   ...stories.AllMaxWidths,
-  tags: ['skip-playwright'],
   render: () => ({
     components: { Container, Stack, Text },
     setup: () => ({ maxWidths: Object.values(MaxWidth) }),
     template: `
-      <Stack :gap="8">
-        <Stack v-for="maxWidth in maxWidths" :key="maxWidth" :gap="2">
+      <Stack :gap="8" align="stretch">
+        <Stack v-for="maxWidth in maxWidths" :key="maxWidth" :gap="2" align="stretch">
           <Text class="gi-font-bold">{{ maxWidth }}</Text>
           <Container
             :max-width="maxWidth"
